@@ -1,153 +1,112 @@
+
 class FlightReservationSystem:
 
-def init (self):
+    def __init__(self):
+        self.flights = {
+            "Al101": {"destination": "Delhi", "seats": 5},
+            "Al102": {"destination": "Mumbai", "seats": 5},
+            "Al103": {"destination": "Bangalore", "seats": 5}
+        }
 
-self.flights = {
+        self.bookings = {}
 
-"Al101": {"destination": "Delhi", "seats": 5},
+    def display_flights(self):
+        print("\n===== AVAILABLE FLIGHTS =====")
 
-"Al102": {"destination": "Mumbai", "seats": 5),
+        for flight_no, details in self.flights.items():
+            print(
+                f"{flight_no} | "
+                f"Destination: {details['destination']} | "
+                f"Available Seats: {details['seats']}"
+            )
 
-"Al103": {"destination": "Bangalore", "seats": 5}
+    def book_ticket(self):
+        name = input("Enter Passenger Name: ")
+        flight_no = input("Enter Flight Number: ")
 
-self.bookings ={}
+        if flight_no not in self.flights:
+            print("Invalid Flight Number!")
+            return
 
-def display_flights(self):
+        if self.flights[flight_no]["seats"] > 0:
+            self.bookings[name] = flight_no
+            self.flights[flight_no]["seats"] -= 1
 
-print("\n===== AVAILABLE FLIGHTS =====")
+            print("\nTicket Booked Successfully!")
+            print("Passenger:", name)
+            print("Flight:", flight_no)
 
-for flight_no, details in self.flights.items():
+        else:
+            print("Sorry! No Seats Available.")
 
-print(
+    def cancel_ticket(self):
+        name = input("Enter Passenger Name: ")
 
-f"{flight_no}| "
+        if name in self.bookings:
+            flight_no = self.bookings[name]
+            self.flights[flight_no]["seats"] += 1
+            del self.bookings[name]
 
-f"Destination: {details['destination']} | "
+            print("Ticket Cancelled Successfully!")
 
-f"Available Seats: {details['seats']"
+        else:
+            print("Booking Not Found!")
 
-def book_ticket(self):
+    def search_booking(self):
+        name = input("Enter Passenger Name: ")
 
-name = input("Enter Passenger Name: ")
+        if name in self.bookings:
+            print("\nBooking Found")
+            print("Passenger:", name)
+            print("Flight:", self.bookings[name])
 
-flight_no = input("Enter Flight Number: ")
+        else:
+            print("No Booking Found!")
 
-if flight_no not in self.flights:
+    def display_bookings(self):
+        print("\n===== PASSENGER BOOKINGS =====")
 
-print("Invalid Flight Number!")
+        if len(self.bookings) == 0:
+            print("No Bookings Available")
+            return
 
-return
+        for name, flight in self.bookings.items():
+            print(f"Passenger: {name} | Flight: {flight}")
 
-if self.flights[flight_no]["seats"]> 0:
-
-self.bookings[name] = flight_no
-
-self.flights[flight_no]["seats"] -= 1
-
-print("\nTicket Booked Successfully!")
-
-print("Passenger:", name)
-
-print("Flight:", flight_no)
-
-else:
-
-print("Sorry! No Seats Available.")
-
-def cancel_ticket(self):
-
-name = input("Enter Passenger Name: ")
-
-if name in self.bookings:
-
-flight_no = self.bookings[name]
-
-self.flights[flight_no]["seats"] += 1
-
-del self.bookings[name]
-
-print("Ticket Cancelled Successfully!")
-
-else:
-
-print("Booking Not Found!")
-
-def search_booking(self):
-
-name = input("Enter Passenger Name: ")
-
-if name in self.bookings:
-
-print("\nBooking Found")
-
-print("Passenger:", name)
-
-print("Flight:", self.bookings[name])
-
-else:
-
-print("No Booking Found!")
-
-def display_bookings(self):
-
-print("\n===== PASSENGER BOOKINGS =====")
-
-if len(self.bookings) == 0:
-
-print("No Bookings Available")
-
-return
-
-for name, flight in self.bookings.items():
-
-print(f"Passenger: {name) | Flight: {flight}")
 
 system = FlightReservationSystem()
 
 while True:
 
-print("\n")
+    print("\n")
+    print("===== FLIGHT RESERVATION SYSTEM =====")
+    print("1. Display Flights")
+    print("2. Book Ticket")
+    print("3. Cancel Ticket")
+    print("4. Search Booking")
+    print("5. Display All Bookings")
+    print("6. Exit")
 
-print("===== FLIGHT RESERVATION SYSTEM =====")
+    choice = int(input("Enter Choice: "))
 
-print("1. Display Flights")
+    if choice == 1:
+        system.display_flights()
 
-print("2. Book Ticket")
+    elif choice == 2:
+        system.book_ticket()
 
-print("3. Cancel Ticket")
+    elif choice == 3:
+        system.cancel_ticket()
 
-print("4. Search Booking")
+    elif choice == 4:
+        system.search_booking()
 
-print("5. Display All Bookings")
+    elif choice == 5:
+        system.display_bookings()
 
-print("6. Exit")
+    elif choice == 6:
+        print("Thank You For Using Flight Reservation System")
+        break
 
-choice = int(input("Enter Choice: "))
-
-if choice == 1:
-
-system.display_flights()
-
-elif choice == 2:
-
-system.book_ticket()
-
-elif choice == 3:
-
-system.cancel_ticket()
-
-elif choice == 4:
-
-system.search_booking()
-
-elif choice == 5:
-
-system.display_bookings()
-
-elif choice == 6:
-
-print("Thank You For Using Flight Reservation System")
-
-else:
-
-print("Invalid Choice!")
+    else:
+        print("Invalid Choice!")
