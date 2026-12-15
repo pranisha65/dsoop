@@ -1,0 +1,71 @@
+def_init (self, size=10):
+
+self.size = size
+
+self.table = [[] for_ in range(size)]
+
+def hash_function(self, key):
+
+eturn key % self.size
+
+def insert(self, key, value):
+
+If.hash_function(key)
+
+for item in self.table[index]:
+
+if item[0] == key:
+
+item[1] = value
+
+self.table[index].append ([key, value])
+
+print(f"Inserted ({key}, {value})")
+
+def search(self, key):
+
+index = self.hash_function(key)
+
+for k, v in self.table[index]:
+
+return "Key Not Found"
+
+def delete(self, key):
+
+index = self.hash_function(key)
+
+for item in self.tablefindex]:
+
+if item[0]== key:
+
+self.table[index].remove(item)
+
+print(f"Deleted Key {key)")
+
+return
+
+print("Key Not Found")
+
+def display(self):
+
+print("\nHash Table:")
+
+for i in range(self.size):
+
+print(i, ":", self.table[i])
+
+ht = HashTable()
+
+ht.insert(15, "Alice")
+
+ht.insert(25, "Bob")
+
+ht.insert(35, "Charlie")
+
+ht.display()
+
+print("\nSearch Key 25:", ht.search(25))
+
+ht.delete(25)
+
+ht.display()
