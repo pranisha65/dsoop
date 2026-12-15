@@ -1,122 +1,93 @@
+
 class Node:
 
-def init (self, key):
+    def __init__(self, key):
+        self.key = key
+        self.left = None
+        self.right = None
 
-self.key = key
-
-self.left = None
-
-self.right = None
 
 class BST:
 
-def_init (self):
+    def __init__(self):
+        self.root = None
 
-self.root = None
+    def insert(self, root, key):
+        if root is None:
+            return Node(key)
 
-def insert(self, root, key):
+        if key < root.key:
+            root.left = self.insert(root.left, key)
+        else:
+            root.right = self.insert(root.right, key)
 
-if root is None:
+        return root
 
-return Node(key)
+    def search(self, root, key):
+        if root is None or root.key == key:
+            return root
 
-if key< root.key:
+        if key < root.key:
+            return self.search(root.left, key)
 
-root.left = self.insert(root.left, key)
+        return self.search(root.right, key)
 
-else:
+    def min_value(self, node):
+        current = node
 
-root.right = self.insert(root.right, key)
+        while current.left:
+            current = current.left
 
-return root
+        return current
 
-def search(self, root, key):
+    def delete(self, root, key):
+        if root is None:
+            return root
 
-if root is None or root.key == key:
+        if key < root.key:
+            root.left = self.delete(root.left, key)
 
-return root
+        elif key > root.key:
+            root.right = self.delete(root.right, key)
 
-if key< root.key:
+        else:
+            if root.left is None:
+                return root.right
 
-return self.search(root.left, key)
+            elif root.right is None:
+                return root.left
 
-return self.search(root.right, key)
+            temp = self.min_value(root.right)
+            root.key = temp.key
+            root.right = self.delete(root.right, temp.key)
 
-def min_value(self, node):
+        return root
 
-current = node
+    def inorder(self, root):
+        if root:
+            self.inorder(root.left)
+            print(root.key, end=" ")
+            self.inorder(root.right)
 
-while current.left:
-
-current = current.left
-
-return current
-
-def delete(self, root, key):
-
-if root is None:
-
-return root
-
-if key< root.key:
-
-root.left = self.delete(root.left, key)
-
-elif key > root.key:
-root.right = self.delete(root.right, key)
-
-else:
-
-if root.left is None:
-
-return root.right
-
-elif root.right is None:
-
-return root.left
-
-temp = self.min_value(root.right)
-
-root.key = temp.key
-
-root.right = self.delete(root.right, temp.key)
-
-return root
-
-def inorder(self, root):
-
-if root:
-
-self.inorder(root.left)
-
-print(root.key, end="")
-
-self.inorder(root.right)
 
 bst = BST()
 
 values = [50, 30, 70, 20, 40, 60, 80]
 
 for value in values:
-
-bst.root = bst.insert(bst.root, value)
+    bst.root = bst.insert(bst.root, value)
 
 print("BST Inorder Traversal:")
-
 bst.inorder(bst.root)
 
 print("\n\nSearching 40:")
 
 if bst.search(bst.root, 40):
-
-print("Key Found")
-
+    print("Key Found")
 else:
-
-print("Key Not Found")
+    print("Key Not Found")
 
 bst.root = bst.delete(bst.root, 70)
 
 print("\nBST After Deleting 70:")
-
 bst.inorder(bst.root)
