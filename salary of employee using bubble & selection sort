@@ -1,0 +1,31 @@
+n=int(input("Enter number of employees: "))
+
+a=list(map(int, input("Enter salaries: ").split()))
+
+b=a.copy()
+
+for i in range(n-1):
+
+for j in range(i+1,n):
+
+if a[i]>a[j]:
+
+a[i],a[j]=a[j],a[i]
+
+print("\nSelection Sort:") 
+print(*a)
+print("Top 5 Salaries:",*a[::-1][:5])
+
+for i in range(n-1):
+
+for j in range(n-i-1):
+
+if b[j]>b[j+1]:
+
+b[j],b[j+1]=b[j+1],b[j]
+
+print("\nBubble Sort:")
+
+print(*b)
+
+print("Top 5 Salaries:",*b[::-1][:5
