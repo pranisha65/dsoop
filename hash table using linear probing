@@ -1,69 +1,61 @@
-CODE:
 
 class HashTable:
 
-(self, size=10):
+    def __init__(self, size=10):
+        self.size = size
+        self.table = [None] * size
 
-self.size = size
+    def hash_function(self, key):
+        return key % self.size
 
-self.table [None] * size
+    def insert(self, key):
+        index = self.hash_function(key)
 
-def hash_function(self, key):
+        while self.table[index] is not None:
+            if self.table[index] == key:
+                print(f"{key} already exists")
+                return
 
-return key % self.size
+            index = (index + 1) % self.size
 
-def insert(self, key):
+        self.table[index] = key
+        print(f"{key} inserted")
 
-= self.hash_function(key)
+    def search(self, key):
+        index = self.hash_function(key)
+        start = index
 
-while self.table[index] is not None:
+        while self.table[index] is not None:
+            if self.table[index] == key:
+                return index
 
-index = (index + 1) % self.size
+            index = (index + 1) % self.size
 
-self.table[index] = key
+            if index == start:
+                break
 
-print(f"{key) inserted")
+        return -1
 
-def search(self, key):
+    def delete(self, key):
+        index = self.search(key)
 
-f.hash_function(key)
+        if index != -1:
+            self.table[index] = None
+            print(f"{key} deleted")
+        else:
+            print("Key not found")
 
-start = index
+    def display(self):
+        print("\nHash Table:")
 
-while self.table[index] is not None:
+        for i in range(self.size):
+            print(f"Index {i}: {self.table[i]}")
 
-if self.table[index] == key:
 
-= (index + 1) % self.size
-
-if index == start:
-
-lete(self, key):
-
-index = self.search(key)
-
-self.table[index] None
-
-print(f"(key) deleted")
-
-else:
-
-print("Key not found")
-
-def display(self):
-
-print("\nHash Table:")
-
-for i in range(self.size):
-
-print(f"Index {i}: {self.table[i]}")
-
-HashTable()
+ht = HashTable()
 
 ht.insert(15)
-
 ht.insert(25)
-
 ht.insert(35)
 
 ht.display()
