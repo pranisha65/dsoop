@@ -1,67 +1,48 @@
+
 class TextEditor:
 
-def_init_(self):
+    def __init__(self):
+        self.document = ""
+        self.undo_stack = []
+        self.redo_stack = []
 
-self.document = ""
+    def make_change(self, text):
+        self.undo_stack.append(self.document)
+        self.document += text
+        self.redo_stack.clear()
+        print("Changed:", self.document)
 
-self.undo_stack = []
+    def undo(self):
+        if self.undo_stack:
+            self.redo_stack.append(self.document)
+            self.document = self.undo_stack.pop()
+            print("Undo:", self.document)
+        else:
+            print("Nothing to Undo")
 
-self.redo_stack = [1
+    def redo(self):
+        if self.redo_stack:
+            self.undo_stack.append(self.document)
+            self.document = self.redo_stack.pop()
+            print("Redo:", self.document)
+        else:
+            print("Nothing to Redo")
 
-def make_change(self, text):
+    def display(self):
+        print("Current Document:", self.document)
 
-self.undo_stack.append(self.document)
-
-self.document += text
-
-self.redo_stack.clear()
-
-print("Changed:", self.document)
-
-def undo(self):
-
-if self.undo stack:
-
-self.redo_stack.append(self.document)
-
-self.document = self.undo_stack.pop()
-
-print("Undo:", self.document)
-
-else:
-
-print("Nothing to Undo")
-
-def redo(self):
-
-if self.redo stack:
-
-self.undo_stack.append(self.document)
-
-self.document = self.redo_stack.pop()
-
-print("Redo:", self.document)
-
-else:
-
-print("Nothing to Redo")
-
-def display(self):
-
-print("Current Document:", self.document)
 
 editor = TextEditor()
 
 editor.make_change("Hello ")
-
 editor.make_change("World")
 
 editor.display()
 
 editor.undo()
-
 editor.display()
 
 editor.redo()
-
 editor.display()
+
+
