@@ -1,165 +1,117 @@
+
 class StudentDatabase:
 
-def init (self):
+    def __init__(self):
+        self.students = {}
 
-self.students = {}
+    def add_student(self):
+        roll_no = input("Enter Roll Number: ")
 
-def add_student(self):
+        if roll_no in self.students:
+            print("Student Record Already Exists!")
+            return
 
-roll_no = input("Enter Roll Number: ")
+        name = input("Enter Student Name: ")
+        branch = input("Enter Branch: ")
+        cgpa = input("Enter CGPA: ")
 
-if roll no in self.students:
+        self.students[roll_no] = {
+            "Name": name,
+            "Branch": branch,
+            "CGPA": cgpa
+        }
 
-print("Student Record Already Exists!")
+        print("Student Added Successfully!")
 
-return
+    def search_student(self):
+        roll_no = input("Enter Roll Number to Search: ")
 
-name = input("Enter Student Name: ")
+        if roll_no in self.students:
+            print("\nStudent Found")
+            print("Roll No:", roll_no)
 
-branch = input("Enter Branch: ")
+            for key, value in self.students[roll_no].items():
+                print(key, ":", value)
 
-cgpa = input("Enter CGPA: ")
+        else:
+            print("Student Not Found!")
 
-self.students[roll_no] = {
+    def update_student(self):
+        roll_no = input("Enter Roll Number to Update: ")
 
-"Name": name.
+        if roll_no in self.students:
+            name = input("New Name: ")
+            branch = input("New Branch: ")
+            cgpa = input("New CGPA: ")
 
-"Branch": branch,
+            self.students[roll_no] = {
+                "Name": name,
+                "Branch": branch,
+                "CGPA": cgpa
+            }
 
-"CGPA": cgpa
+            print("Record Updated Successfully!")
 
-print("Student Added Successfully!")
+        else:
+            print("Student Not Found!")
 
-def search_student(self):
+    def delete_student(self):
+        roll_no = input("Enter Roll Number to Delete: ")
 
-roll_no = input(
+        if roll_no in self.students:
+            del self.students[roll_no]
+            print("Record Deleted Successfully!")
 
-"Enter Roll Number to Search: "
+        else:
+            print("Student Not Found!")
 
-if roll no in self.students:
+    def display_students(self):
+        if len(self.students) == 0:
+            print("Database Empty!")
+            return
 
-print("\nStudent Found")
+        print("\n===== STUDENT DATABASE =====")
 
-print("Roll No :", roll no)
+        for roll_no, details in self.students.items():
+            print("\nRoll No:", roll_no)
 
-for key, value in self.students[roll_no].items():
+            for key, value in details.items():
+                print(key, ":", value)
 
-print(key, ":", value)
-
-else:
-
-print("Student Not Found!")
-
-def update_student(self):
-
-roll_no = input(
-
-"Enter Roll Number to Update: "
-
-)
-
-if roll no in self.students:
-
-name = input("New Name: ")
-
-branch = input("New Branch: ")
-
-cgpa = input("New CGPA: ")
-
-self.students[roll_no] = {
-
-"Name": name,
-
-"Branch": branch,
-
-"CGPA": cgpa
-
-print("Record Updated Successfully!")
-
-else:
-
-print("Student Not Found!")
-
-def delete_student(self):
-
-roll_no = input(
-
-"Enter Roll Number to Delete: "
-
-if roll no in self.students:
-
-del self.students[roll_no]
-
-print("Record Deleted Successfully!")
-
-else:
-
-print("Student Not Found!")
-
-def display_students(self):
-
-if len(self.students) == 0:
-
-print("Database Empty!")
-
-return
-
-print("\n===== STUDENT DATABASE =====")
-
-for roll_no, details in self.students.items():
-
-print("\nRoll No :", roll_no)
-
-for key, value in details.items():
-
-print(key, ":", value)
 
 db = StudentDatabase()
 
 while True:
 
-print("\n")
+    print("\n")
+    print("===== STUDENT DATABASE MANAGEMENT =====")
+    print("1. Add Student")
+    print("2. Search Student")
+    print("3. Update Student")
+    print("4. Delete Student")
+    print("5. Display All Students")
+    print("6. Exit")
 
-print("===== STUDENT DATABASE MANAGEMENT =====")
+    choice = input("Enter Choice: ")
 
-print("1. Add Student")
+    if choice == "1":
+        db.add_student()
 
-print("2. Search Student")
+    elif choice == "2":
+        db.search_student()
 
-print("3. Update Student")
+    elif choice == "3":
+        db.update_student()
 
-print("4. Delete Student")
+    elif choice == "4":
+        db.delete_student()
 
-print("5. Display All Students")
+    elif choice == "5":
+        db.display_students()
 
-print("6. Exit")
+    elif choice == "6":
+        print("Thank You!")
+        break
 
-choice = input("Enter Choice: ")
-
-if choice == "1":
-
-db.add_student()
-
-elif choice == "2":
-
-db.search_student()
-
-elif choice == "3":
-
-db.update_student()
-
-elif choice == "4":
-
-db.delete_student()
-
-elif choice == "5":
-
-db.display_students()
-
-elif choice == "6":
-
-print("Thank You!")
-
-else:
-
-print("Invalid Choice!")
+    else:
+        print("Invalid Choice!")
