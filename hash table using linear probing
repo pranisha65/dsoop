@@ -1,0 +1,75 @@
+CODE:
+
+class HashTable:
+
+(self, size=10):
+
+self.size = size
+
+self.table [None] * size
+
+def hash_function(self, key):
+
+return key % self.size
+
+def insert(self, key):
+
+= self.hash_function(key)
+
+while self.table[index] is not None:
+
+index = (index + 1) % self.size
+
+self.table[index] = key
+
+print(f"{key) inserted")
+
+def search(self, key):
+
+f.hash_function(key)
+
+start = index
+
+while self.table[index] is not None:
+
+if self.table[index] == key:
+
+= (index + 1) % self.size
+
+if index == start:
+
+lete(self, key):
+
+index = self.search(key)
+
+self.table[index] None
+
+print(f"(key) deleted")
+
+else:
+
+print("Key not found")
+
+def display(self):
+
+print("\nHash Table:")
+
+for i in range(self.size):
+
+print(f"Index {i}: {self.table[i]}")
+
+HashTable()
+
+ht.insert(15)
+
+ht.insert(25)
+
+ht.insert(35)
+
+ht.display()
+
+print("\nKey 25 found at index:", ht.search(25))
+
+ht.delete(25)
+
+ht.display()
