@@ -1,53 +1,38 @@
+
 from collections import deque
 
 class CallCenter:
 
-def init (self):
+    def __init__(self):
+        self.queue = deque()
 
-self.queue = deque()
+    def addCall(self, customerID, callTime):
+        self.queue.append((customerID, callTime))
+        print(f"Call Added -> Customer ID: {customerID}, Time: {callTime} min")
 
-def addCall(self, customerlD, callTime):
+    def answerCall(self):
+        if self.isQueueEmpty():
+            print("No calls in queue")
+        else:
+            call = self.queue.popleft()
+            print(f"Answered Call -> Customer ID: {call[0]}, Time: {call[1]} min")
 
-self.queue.append((customerlD, callTime))
+    def viewQueue(self):
+        if self.isQueueEmpty():
+            print("Queue is Empty")
+        else:
+            print("\nCurrent Call Queue:")
+            for call in self.queue:
+                print(f"Customer ID: {call[0]}, Time: {call[1]} min")
 
-print(f"Call Added -> Customer ID: {customerID}, Time: {callTime} min")
+    def isQueueEmpty(self):
+        return len(self.queue) == 0
 
-def answerCall(self):
-
-if self.isQueueEmpty():
-
-print("No calls in queue")
-
-else:
-
-call = self.queue.popleft()
-
-print(f"Answered Call -> Customer ID: {call[0]}, Time: {call[1]} min")
-
-def viewQueue(self):
-
-if self.isQueueEmpty():
-
-print("Queue is Empty")
-
-else:
-
-print("\nCurrent Call Queue:")
-
-for call in self.queue:
-
-print(f"Customer ID: {call[0]), Time: {call[1]} min")
-
-def isQueueEmpty(self):
-
-return len(self.queue) == 0
 
 cc = CallCenter()
 
 cc.addCall(101, 5)
-
 cc.addCall(102, 3)
-
 cc.addCall(103, 4)
 
 cc.viewQueue()
