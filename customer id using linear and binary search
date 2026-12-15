@@ -1,34 +1,41 @@
-def l(a,x):
-
-for i in a:
-
-if i==x:return True
-
-return False
-
-def b(a,x):
-
-l,h=0,len(a)-1
-
-while l<=h:
-
-m=(l+h)//2
-
-if a[m]==x:return True
-
-elif a[m]<x:l=m+1
-
-else:h=m-1
-
-return False
+def l(a, x):
+    for i in a:
+        if i == x:
+            return True
+    return False
 
 
-a=[101,205,309,412,518,625,731]
+def b(a, x):
+    l, h = 0, len(a) - 1
 
-x=int(input("Enter a Account ID to search :"))
+    while l <= h:
+        m = (l + h) // 2
 
-print("Linear Search:","Account ID found." if l(a,x) else "Account ID not found.")
+        if a[m] == x:
+            return True
+
+        elif a[m] < x:
+            l = m + 1
+
+        else:
+            h = m - 1
+
+    return False
+
+
+a = [101, 205, 309, 412, 518, 625, 731]
+
+x = int(input("Enter an Account ID to search: "))
+
+print("Linear Search:",
+      "Account ID found." if l(a, x)
+      else "Account ID not found.")
 
 a.sort()
 
-print("Binary Search:","Account ID found." if b(a,x) else "Account ID not found.
+print("Binary Search:",
+      "Account ID found." if b(a, x)
+      else "Account ID not found.")
+
+
+
